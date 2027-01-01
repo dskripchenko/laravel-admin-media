@@ -26,7 +26,7 @@ class MediaPicker extends ResourcePicker
         $field = parent::make($name);
         $field->resource(MediaResource::slug());
         $field->layout('grid');
-        $field->uploadTo('/media/library/upload', 'admin.media.upload', 'file', 'media');
+        $field->uploadTo('/media/upload', 'admin.media.upload', 'file', 'media');
 
         return $field;
     }

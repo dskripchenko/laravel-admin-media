@@ -39,7 +39,7 @@ final class MediaPickerTest extends TestCase
         $this->assertSame('grid', $out['attributes']['layout']);
         $this->assertSame('admin.media.view', $out['attributes']['viewPermission']);
         $this->assertSame([
-            'url' => '/media/library/upload',
+            'url' => '/media/upload',
             'permission' => 'admin.media.upload',
             'fileField' => 'file',
             'responseKey' => 'media',
@@ -132,6 +132,6 @@ final class MediaPickerTest extends TestCase
         $this->actingAsAdmin(permissions: ['admin.media.upload']);
 
         // Validation answers, not laravel-api's generic route.
-        $this->postJson('/api/admin/media/library/upload')->assertStatus(422);
+        $this->postJson('/api/admin/media/upload')->assertStatus(422);
     }
 }
