@@ -9,6 +9,23 @@ Entries for releases published before this file existed were reconstructed from
 the tagged commit history.
 
 
+## [1.7.0] - 2027-01-01
+### Changed
+- **The upload is a controller of the panel's API.** The pack mounted two routes
+  of its own, outside the panel's API module, so they were missing from its
+  OpenAPI document. It now hands the panel a `media` controller through
+  `ProvidesApi` (core 1.85): `POST /api/admin/media/upload` behind
+  `admin.media.upload`, with the form-data it reads and the answers it gives
+  described in the document. `MediaPicker` uploads to the new URL, so the
+  dialog needs nothing from the host. The pack requires core `^1.85`.
+
+### Removed
+- **The route `POST /api/admin/media/library/upload`.** It was the path of the
+  picker, chosen because the pack's own `media/upload` answered 404 in a real
+  host: the generic route of laravel-api took it. The panel serves
+  `POST /api/admin/media/upload` now, so a script that called the old path
+  calls that one with the same body. The permission is the same.
+
 ## [1.6.0] — 2026-10-27
 ### Added
 - **Scanning of uploads** before they are stored: `Contracts\UploadScanner`,

@@ -12,31 +12,33 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * POST /api/admin/media/library/upload
+ * The upload of the media library: the `media` controller of the panel's API.
  *
- * Form-data:
- *   - file (required, single file)
- *   - collection (string, default 'default')
- *   - responsive_set (string, optional — generates the variants from
- *     `admin-media.responsive_sets.{set}` synchronously)
- *   - alt / title / description / tags[] (optional)
+ * AdminMediaPlugin::apiControllers() serves it on `POST /api/admin/media/upload`
+ * behind the `admin.media.upload` permission. The body is form-data.
  */
 final class UploadController extends ApiController
 {
     public function __construct(private readonly MediaService $service) {}
 
     /**
-     * @input file $file
-     * @input string ?$collection
-     * @input string ?$responsive_set
+     * @input file $file The file to store, a single one.
+     * @input string ?$collection The collection it goes into (`default` when absent).
+     * @input string ?$responsive_set The set of `admin-media.responsive_sets` whose variants are made at once.
+     * @input string ?$alt
+     * @input string ?$title
+     * @input string ?$description
+     * @input array ?$tags
      *
      * @output object $payload
-     * @output object $payload.media
+     * @output object $payload.media The stored file with its variants.
      *
      * @security AdminSession
      *
      * @response 200 {SuccessResponse}
-     * @response 422 {ValidationErrorResponse}
+     * @response 403 {ForbiddenErrorResponse} The person lacks `admin.media.upload`
+     * @response 422 {ValidationErrorResponse} The file is missing, too big, not of an allowed type, or refused by the scanner
+     * @response 503 {GenericMessageResponse} The scanner could not be reached and `on_error` is `refuse`
      */
     public function upload(Request $request): JsonResponse
     {

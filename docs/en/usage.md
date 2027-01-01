@@ -65,6 +65,16 @@ image; other files show a placeholder. The library itself can be the target of
 a plain `ResourcePicker` too: `ResourcePicker::make('logo_id')->resource('media-library')`.
 
 
+## The upload call
+
+The dialog uploads through `POST /api/admin/media/upload`, a controller of the
+panel's API: it is behind the panel's sign-in, needs `admin.media.upload`, and
+is described in the OpenAPI document (`/api/doc`). The body is form-data with
+`file` and, optionally, `collection`, `responsive_set`, `alt`, `title`,
+`description` and `tags[]`. The answer carries the stored file as
+`payload.media`. Before 1.7.0 the path was `/api/admin/media/library/upload`.
+
+
 ## Scanning uploads
 
 Every upload can be scanned before it is stored. The package ships a client
